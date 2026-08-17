@@ -12,7 +12,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 
 // -----------------------------------------
 // Agora credentials
@@ -298,12 +298,13 @@ app.get("/", (req, res) => {
   });
 });
 
+
 // -----------------------------------------
 // Start server
 // -----------------------------------------
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(
-    `LifeFix backend running on http://localhost:${PORT}`
+    `LifeFix backend running on port ${PORT}`
   );
 });

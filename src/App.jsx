@@ -36,7 +36,7 @@ function App() {
       setStatus("Starting LifeFix AI...");
 
       const response = await fetch(
-        "http://localhost:3001/api/start-agent",
+        "https://lifefix-ai.onrender.com/api/start-agent",
         {
           method: "POST",
           headers: {
@@ -91,7 +91,7 @@ function App() {
   console.log("👤 Requesting token for UID:", uid);
 
   const response = await fetch(
-    `http://localhost:3001/api/rtc-token?uid=${uid}`
+    `https://lifefix-ai.onrender.com/api/rtc-token?uid=${uid}`
   );
 
   const data = await response.json();
